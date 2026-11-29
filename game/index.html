@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMBLEWORKS — Physics Sandbox</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #141a22;
+    color: #e8eef4;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    width: 1280px;
+    max-width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 16px 8px;
+  }
+  header h1 { font-size: 26px; letter-spacing: 1px; color: #ffd23c; }
+  header h1 span { color: #e8eef4; font-size: 15px; font-weight: 400; margin-left: 10px; }
+  #hud { font-size: 15px; color: #b9c7d4; }
+  #hud b { color: #fff; }
+  #toolbar {
+    width: 1280px;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 16px 10px;
+  }
+  button {
+    background: #26313e;
+    color: #e8eef4;
+    border: 1px solid #3c4a59;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover { background: #334152; }
+  button.active { background: #ffd23c; color: #1a1a1a; border-color: #ffd23c; font-weight: 700; }
+  #controls {
+    width: 1280px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px 10px;
+    font-size: 14px;
+    color: #b9c7d4;
+  }
+  #controls input[type="range"] { width: 150px; accent-color: #ffd23c; }
+  .stage { position: relative; width: 1280px; max-width: 100%; }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #7ec3ee;
+    border-radius: 10px;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  #banner {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: rgba(20, 30, 45, 0.92);
+    color: #ffd23c;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 2px solid #ffd23c;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    white-space: nowrap;
+  }
+  #banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer {
+    width: 1280px;
+    max-width: 100%;
+    padding: 12px 16px 20px;
+  }
+  #goal { font-size: 16px; margin-bottom: 10px; color: #ffe9a8; min-height: 22px; }
+  #challenges { display: flex; flex-wrap: wrap; gap: 8px; }
+  #challenges button { background: #1e3a2a; border-color: #3f7d4e; }
+  #challenges button:hover { background: #2a5238; }
+  .help { margin-top: 12px; font-size: 13px; color: #8fa1b1; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧱 TUMBLEWORKS <span>Build it. Break it. Build it better.</span></h1>
+  <div id="hud">Score <b id="score">0</b> &nbsp;·&nbsp; Parts <b id="parts">0</b></div>
+</header>
+<div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+<div id="controls">
+  <button id="pauseBtn">⏸ Pause</button>
+  <button id="clearBtn">🧹 Clear yard</button>
+  <button id="gravityBtn">Gravity: On</button>
+  <button id="soundBtn">🔊 Sound: On</button>
+  <label>Wind <input id="wind" type="range" min="-260" max="260" step="10" value="0"> <span id="windVal">0</span></label>
+</div>
+<div class="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="banner"></div>
+</div>
+<footer>
+  <div id="goal">Free play — build anything, then break it. Pick a challenge below for points.</div>
+  <div id="challenges"></div>
+  <p class="help">Click to spawn · drag with Plank to draw beams · Grab drags and flings parts · Pin freezes a part in mid-air · Bomb blows things up · Erase removes. Hotkeys 1–0 pick tools, Space pauses, C clears, G toggles gravity. Win challenges for points: topple the tower, sink the basket, run the dominoes.</p>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
